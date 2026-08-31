@@ -6,6 +6,7 @@
   "scripts": {
     "start": "node src/app.js",
     "dev": "node --watch src/app.js",
+    "db:setup": "node scripts/setupDb.js",
     "create-admin": "node scripts/createAdmin.js"
   },
   "dependencies": {

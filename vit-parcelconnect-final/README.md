@@ -124,40 +124,55 @@ Full DDL with constraints and indexes lives in [`database/schema.sql`](./databas
 - PostgreSQL **13+** running locally (or a connection string to a hosted instance)
 - npm
 
-### 1. Database Setup
+### 1. Database Setup & Automated Initialization
+
+You can initialize PostgreSQL automatically using the backend setup script:
 
 ```bash
-# Create the database
-createdb parcelconnect
+cd backend
+npm install
+npm run db:setup
+```
 
-# Load the schema
-psql -d parcelconnect -f database/schema.sql
+This will automatically create `parcelconnect_db`, apply `database/schema.sql`, and populate demo seed data (`database/seed.sql`).
+
+Alternatively, manually load the schema into PostgreSQL:
+
+```bash
+createdb parcelconnect_db
+psql -d parcelconnect_db -f database/schema.sql
+psql -d parcelconnect_db -f database/seed.sql
 ```
 
 ### 2. Backend Setup
 
 ```bash
 cd backend
+# Create .env from template if not already present
 cp .env.example .env
-# Edit .env with your PostgreSQL credentials and a JWT secret
 npm install
-npm run dev        # starts on http://localhost:5000 with --watch
-# or: npm start
+npm start        # starts on http://localhost:5000
 ```
 
-Verify it's running:
+Verify backend health:
 
 ```bash
 curl http://localhost:5000/api/health
 # {"status":"ok","service":"parcelconnect-backend"}
 ```
 
+Run automated Review-1 end-to-end test suite:
+
+```bash
+node scripts/testReview1.js
+```
+
 ### 3. Frontend Setup
 
 ```bash
 cd frontend
+# Create .env from template
 cp .env.example .env
-# VITE_API_URL should point at your backend, e.g. http://localhost:5000/api
 npm install
 npm run dev         # starts on http://localhost:5173
 ```
